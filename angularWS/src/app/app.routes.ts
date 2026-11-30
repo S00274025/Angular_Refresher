@@ -3,6 +3,8 @@ import { Routes } from '@angular/router';
 import { CarList } from './features/cars/pages/car-list/car-list';
 import { CarDetails } from './features/cars/pages/car-details/car-details';
 import { CarForm } from './features/cars/pages/car-form/car-form';
+import { authGuard } from './core/auth/auth-guard';
+import { Register } from './features/auth/pages/register/register';
 export const routes: Routes = [
   {
     path: '',
@@ -24,5 +26,14 @@ export const routes: Routes = [
   {
     path: 'cars/:id',
     component: CarDetails
+  },
+  {
+    path: 'register',
+    component: Register
+  },
+  {
+    path: 'cars/:id/edit',
+    component: CarForm, canActivate: [authGuard]
   }
+
 ];

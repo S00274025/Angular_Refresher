@@ -2,12 +2,14 @@ import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http
 import { inject, Injectable } from '@angular/core';
 import { catchError, Observable, throwError } from 'rxjs';
 import { Car, CreateCarDto,UpdateCarDto} from '../models/car.model';
+import { environment } from '../../../../environments/environment.development';
 @Injectable({
   providedIn: 'root'
 })
+
 export class CarService {
   private http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:3000/api/v1/cars';
+  private readonly apiUrl = `${(environment as { apiUri?: string }).apiUri ?? ''}/cars`;
   private readonly headers = new HttpHeaders({
     'x-api-key': 'Dmf2ZKgxsVJM7Vg6'
   });
